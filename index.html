@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIAD STUDIO | Ideas into Impact</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ================= متغيرات الهوية البصرية ================= */
+        :root {
+            --bg-dark: #130824;
+            --bg-deep: #0b0416;
+            --neon-purple: #b84dff;
+            --neon-pink: #d580ff;
+            --neon-glow: rgba(184, 77, 255, 0.65);
+            --text-white: #ffffff;
+            --text-muted: #c2b8d6;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(213, 128, 255, 0.35);
+
+            /* متغيرات البارالاكس التفاعلي للماوس */
+            --mx: 0px;
+            --my: 0px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 35% 45%, rgba(128, 35, 210, 0.38) 0%, transparent 55%),
+                radial-gradient(circle at 80% 20%, rgba(85, 20, 150, 0.28) 0%, transparent 50%),
+                linear-gradient(180deg, #160a2a 0%, #0d051a 100%);
+        }
+
+        /* خطوط النيون الجانبية في الخلفية */
+        .bg-neon-left {
+            position: fixed;
+            top: 0;
+            left: 35px;
+            width: 3px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: 0 0 12px #d580ff, 0 0 25px #a832ff, 0 0 50px #8000ff;
+            z-index: 0;
+            opacity: 0.9;
+            transform: translate3d(calc(var(--mx) * -0.15), 0, 0);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bg-neon-left::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25px;
+            width: 2px;
+            height: 100vh;
+            background: rgba(255,255,255,0.7);
+            box-shadow: 0 0 10px #d580ff, 0 0 20px #a832ff;
+        }
+
+        /* ================= الهيدر (Navbar) ================= */
+        header {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 6%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-white);
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+        }
+
+        .logo-icon { width: 34px; height: 34px; }
+        .logo strong { font-weight: 800; }
+        .logo span { font-weight: 400; color: var(--text-muted); }
+
+        nav ul { display: flex; list-style: none; gap: 38px; }
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover, nav a.active { color: var(--text-white); }
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -4px;
+            right: -4px;
+            height: 2.5px;
+            background: #e2aaff;
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1.5px solid var(--glass-border);
+            background: rgba(25, 10, 45, 0.45);
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 15px rgba(184, 77, 255, 0.15);
+        }
+
+        .btn-outline .arrow-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 24px rgba(184, 77, 255, 0.6);
+            background: rgba(184, 77, 255, 0.18);
+            transform: translateY(-2px);
+        }
+        .btn-outline:hover .arrow-circle {
+            transform: translateX(3px);
+            background: var(--neon-purple);
+            border-color: var(--neon-purple);
+        }
+
+        /* ================= القسم الرئيسي (Hero Section) ================= */
+        .hero {
+            position: relative;
+            z-index: 5;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 6% 60px;
+            display: grid;
+            grid-template-columns: 1.38fr 1fr;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+            gap: 40px;
+        }
+
+        /* ================= الطبقات التفاعلية (Multi-Layer Parallax Stage) ================= */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 600px;
+            perspective: 1200px;
+        }
+
+        .layer {
+            position: absolute;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+            will-change: transform, filter;
+        }
+
+        /* طبقة الخلفية: بوابة النيون والحلقة الأرضية */
+        .layer-portal {
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 1;
+            transform: translate3d(calc(var(--mx) * -0.25), calc(var(--my) * -0.2), 0);
+        }
+
+        .neon-portal {
+            position: relative;
+            width: 410px;
+            height: 500px;
+            border: 4px solid #ffffff;
+            border-radius: 22px;
+            bottom: 28px;
+            transform: perspective(800px) rotateY(-12deg) skewY(-2deg);
+            box-shadow: 
+                0 0 15px #fff,
+                0 0 35px #d580ff,
+                0 0 70px #a832ff,
+                inset 0 0 25px #d580ff;
+        }
+
+        .floor-ring {
+            position: absolute;
+            bottom: 8px;
+            width: 400px;
+            height: 400px;
+            transform: rotateX(75deg);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 20px #d580ff, 0 0 45px #a832ff;
+        }
+
+        /* طبقة الأيقونات العائمة في المدار الخلفي */
+        .layer-orbit-icons {
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            transform: translate3d(calc(var(--mx) * -0.4), calc(var(--my) * -0.35), 0);
+        }
+
+        .orbit-icon {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(35, 14, 68, 0.75);
+            border: 1px solid rgba(226, 170, 255, 0.45);
+            box-shadow: 0 0 16px rgba(184, 77, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e9c4ff;
+            font-size: 0.95rem;
+            animation: orbitFloat 6s ease-in-out infinite;
+        }
+        .oi-1 { top: 14%; left: 16%; animation-delay: 0s; }
+        .oi-2 { top: 6%; left: 52%; animation-delay: 1.2s; }
+        .oi-3 { top: 24%; right: 6%; animation-delay: 2.1s; }
+        .oi-4 { bottom: 32%; right: 4%; animation-delay: 3s; }
+        .oi-5 { top: 48%; left: 5%; animation-delay: 0.8s; }
+
+        @keyframes orbitFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-9px) scale(1.05); }
+        }
+
+        /* ================= حاوية الأفاتارات (كل شخصية طبقة مستقلة) ================= */
+        .avatars-stage {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .avatar-layer {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease, z-index 0s;
+            transform-origin: bottom center;
+        }
+
+        /* تنفس هادئ ومستقل لكل شخصية */
+        .avatar-media {
+            width: 240px;
+            margin-right: -35px;
+            z-index: 5;
+            animation: idleBreathA 5.2s ease-in-out infinite;
+            transform: translate3d(calc(var(--mx) * 0.45), calc(var(--my) * 0.3), 0);
+        }
+
+        .avatar-account {
+            width: 220px;
+            z-index: 4;
+            animation: idleBreathB 6.1s ease-in-out infinite;
+            transform: translate3d(calc(var(--mx) * 0.7), calc(var(--my) * 0.45), 0);
+        }
+
+        .avatar-photo {
+            width: 235px;
+            margin-left: -35px;
+            z-index: 3;
+            animation: idleBreathC 5.6s ease-in-out infinite;
+            transform: translate3d(calc(var(--mx) * 0.95), calc(var(--my) * 0.6), 0);
+        }
+
+        @keyframes idleBreathA {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -7px; }
+        }
+        @keyframes idleBreathB {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -10px; }
+        }
+        @keyframes idleBreathC {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -6px; }
+        }
+
+        /* توهج وانعكاس ضوء عند مرور الماوس أو التفعيل بالسكرول */
+        .avatar-layer::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 28px;
+            background: radial-gradient(circle at 50% 25%, rgba(226, 170, 255, 0.45), rgba(184, 77, 255, 0.12) 55%, transparent 75%);
+            opacity: 0;
+            filter: blur(18px);
+            pointer-events: none;
+            transition: opacity 0.45s ease;
+            z-index: -1;
+        }
+
+        .avatar-layer:hover,
+        .avatar-layer.is-active {
+            z-index: 15;
+            transform: translate3d(calc(var(--mx) * 1.1), -18px, 60px) scale(1.06);
+            filter: drop-shadow(0 0 22px rgba(213, 128, 255, 0.85)) brightness(1.12);
+        }
+
+        .avatar-layer:hover::before,
+        .avatar-layer.is-active::before {
+            opacity: 1;
+        }
+
+        /* إخفاء خفيف للشخصيات الأخرى لإبراز الشخصية النشطة */
+        .avatars-stage.has-focus .avatar-layer:not(:hover):not(.is-active) {
+            filter: brightness(0.72) saturate(0.85);
+            transform: scale(0.97);
+        }
+
+        .avatar-card {
+            width: 100%;
+            height: 390px;
+            border-radius: 26px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(120, 40, 210, 0.22) 100%);
+            border: 1.5px solid rgba(226, 170, 255, 0.35);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+        }
+
+        /* انعكاس ضوء قطري (Rim Light Sweep) */
+        .avatar-card::after {
+            content: '';
+            position: absolute;
+            top: -120%;
+            left: -60%;
+            width: 55%;
+            height: 260%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transform: rotate(25deg);
+            transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .avatar-layer:hover .avatar-card::after,
+        .avatar-layer.is-active .avatar-card::after {
+            left: 140%;
+        }
+
+        .avatar-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .avatar-placeholder-art {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 58px;
+        }
+        .avatar-placeholder-art i {
+            font-size: 3.2rem;
+            color: #e9c4ff;
+            text-shadow: 0 0 20px var(--neon-purple);
+            margin-bottom: 12px;
+        }
+        .avatar-placeholder-art p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* شارة الدور العائمة أسفل كل أفاتار */
+        .role-badge {
+            margin-top: -18px;
+            position: relative;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 50px;
+            background: rgba(24, 9, 46, 0.9);
+            border: 1.5px solid var(--neon-pink);
+            box-shadow: 0 0 18px rgba(184, 77, 255, 0.45);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .avatar-layer:hover .role-badge,
+        .avatar-layer.is-active .role-badge {
+            background: linear-gradient(90deg, #9d2eff, #d580ff);
+            color: #120624;
+            box-shadow: 0 0 28px rgba(213, 128, 255, 0.95);
+            transform: scale(1.06);
+        }
+
+        /* ================= الجانب الأيمن: النصوص والأزرار ================= */
+        .hero-content {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            z-index: 6;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--neon-pink);
+            margin-bottom: 18px;
+        }
+        .eyebrow::after {
+            content: '';
+            width: 35px;
+            height: 1.5px;
+            background: var(--neon-pink);
+        }
+
+        h1 {
+            font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+            font-weight: 800;
+            font-style: italic;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        h1 span {
+            display: block;
+            background: linear-gradient(90deg, #e0a3ff 0%, #b84dff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 440px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            margin-bottom: 34px;
+        }
+
+        .service-pills {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 50px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-white);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .pill i { color: var(--neon-pink); }
+        .pill:hover {
+            border-color: var(--neon-purple);
+            background: rgba(184, 77, 255, 0.22);
+            box-shadow: 0 0 18px rgba(184, 77, 255, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* ================= التجاوب مع الموبايل ================= */
+        @media (max-width: 992px) {
+            nav { display: none; }
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 30px;
+            }
+            .hero-content { align-items: center; text-align: center; order: 1; }
+            .service-pills { justify-content: center; }
+            .hero-visual { order: 2; height: 470px; }
+            .neon-portal { width: 300px; height: 390px; }
+            .avatar-media, .avatar-account, .avatar-photo { width: 135px; margin: 0 -14px; }
+            .avatar-card { height: 290px; }
+            .bg-neon-left { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-neon-left"></div>
+
+    <header>
+        <a href="#" class="logo">
+            <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 12L15 88H34L43 68H57L66 88H85L50 12ZM48 53L50 47L52 53H48Z" fill="white"/>
+                <path d="M22 30L42 12L36 32L22 30Z" fill="#d580ff"/>
+            </svg>
+            <div><strong>TRIAD</strong> <span>STUDIO</span></div>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <a href="#contact" class="btn-outline">
+            Let's Talk
+            <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+    </header>
+
+    <section class="hero" id="hero">
+        <!-- المسرح متعدد الطبقات -->
+        <div class="hero-visual" id="parallaxStage">
+            <!-- طبقة 1: بوابة النيون والحلقة الأرضية -->
+            <div class="layer layer-portal">
+                <div class="neon-portal"></div>
+                <div class="floor-ring"></div>
+            </div>
+
+            <!-- طبقة 2: أيقونات السوشيال العائمة في المدار -->
+            <div class="layer layer-orbit-icons">
+                <div class="orbit-icon oi-1"><i class="fa-solid fa-chart-simple"></i></div>
+                <div class="orbit-icon oi-2"><i class="fa-brands fa-youtube"></i></div>
+                <div class="orbit-icon oi-3"><i class="fa-brands fa-instagram"></i></div>
+                <div class="orbit-icon oi-4"><i class="fa-brands fa-tiktok"></i></div>
+                <div class="orbit-icon oi-5"><i class="fa-brands fa-meta"></i></div>
+            </div>
+
+            <!-- طبقة 3: الأفاتارات (كل شخصية طبقة مستقلة قابلة للتعديل والدمج) -->
+            <div class="avatars-stage" id="avatarsStage">
+                <!-- Media Buyer -->
+                <div class="avatar-layer avatar-media" data-role="media">
+                    <div class="avatar-card">
+                        <!-- استبدل هذا التعليق بصورتك المفرغة: <img src="media-buyer.png" alt="Media Buyer"> -->
+                        <div class="avatar-placeholder-art">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <p>media-buyer.png</p>
+                        </div>
+                    </div>
+                    <div class="role-badge">
+                        <i class="fa-solid fa-chart-line"></i> Media Buyer <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <!-- Account Manager -->
+                <div class="avatar-layer avatar-account" data-role="account">
+                    <div class="avatar-card">
+                        <!-- استبدل هذا التعليق بصورتك المفرغة: <img src="account-manager.png" alt="Account Manager"> -->
+                        <div class="avatar-placeholder-art">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <p>account-manager.png</p>
+                        </div>
+                    </div>
+                    <div class="role-badge">
+                        Account Manager <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <!-- Photographer -->
+                <div class="avatar-layer avatar-photo" data-role="photo">
+                    <div class="avatar-card">
+                        <!-- استبدل هذا التعليق بصورتك المفرغة: <img src="photographer.png" alt="Photographer"> -->
+                        <div class="avatar-placeholder-art">
+                            <i class="fa-solid fa-camera-retro"></i>
+                            <p>photographer.png</p>
+                        </div>
+                    </div>
+                    <div class="role-badge">
+                        Photographer <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الجزء الأيمن: المحتوى -->
+        <div class="hero-content">
+            <div class="eyebrow">WE BUILD WHAT MOVES BRANDS</div>
+            <h1>
+                Ideas into
+                <span>Impact</span>
+            </h1>
+            <p class="hero-desc">
+                A full-service media production &amp; marketing studio, turning ideas into powerful campaigns that inspire, engage, and deliver results.
+            </p>
+            <a href="#portfolio" class="btn-outline" style="padding: 13px 28px; font-size: 0.98rem;">
+                Explore Our Work
+                <span class="arrow-circle"><i class="fa-solid fa-play" style="font-size: 0.6rem;"></i></span>
+            </a>
+            <div class="service-pills">
+                <div class="pill" data-target="media"><i class="fa-solid fa-chart-simple"></i> Strategy</div>
+                <div class="pill" data-target="photo"><i class="fa-solid fa-camera"></i> Production</div>
+                <div class="pill" data-target="account"><i class="fa-solid fa-bullhorn"></i> Marketing</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const stage = document.getElementById('avatarsStage');
+            const avatars = Array.from(document.querySelectorAll('.avatar-layer'));
+            const pills = Array.from(document.querySelectorAll('.pill[data-target]'));
+
+            let targetX = 0, targetY = 0;
+            let currentX = 0, currentY = 0;
+
+            // 1. بارالاكس ناعم يتبع حركة الماوس (Lerp)
+            window.addEventListener('mousemove', (e) => {
+                const nx = (e.clientX / window.innerWidth) - 0.5;
+                const ny = (e.clientY / window.innerHeight) - 0.5;
+                targetX = nx * 28;
+                targetY = ny * 20;
+            }, { passive: true });
+
+            function animateParallax() {
+                currentX += (targetX - currentX) * 0.08;
+                currentY += (targetY - currentY) * 0.08;
+                root.style.setProperty('--mx', `${currentX.toFixed(2)}px`);
+                root.style.setProperty('--my', `${currentY.toFixed(2)}px`);
+                requestAnimationFrame(animateParallax);
+            }
+            animateParallax();
+
+            // 2. إبراز الطبقة عند Hover أو النقر
+            function setActiveRole(role) {
+                avatars.forEach(el => {
+                    el.classList.toggle('is-active', el.dataset.role === role);
+                });
+                stage.classList.toggle('has-focus', Boolean(role));
+            }
+
+            avatars.forEach(avatar => {
+                avatar.addEventListener('mouseenter', () => setActiveRole(avatar.dataset.role));
+                avatar.addEventListener('mouseleave', () => setActiveRole(null));
+                avatar.addEventListener('click', () => {
+                    const isSame = avatar.classList.contains('is-active');
+                    setActiveRole(isSame ? null : avatar.dataset.role);
+                });
+            });
+
+            pills.forEach(pill => {
+                pill.addEventListener('mouseenter', () => setActiveRole(pill.dataset.target));
+                pill.addEventListener('mouseleave', () => setActiveRole(null));
+            });
+
+            // 3. تفاعل السكرول: تمرير ضوء وتفعيل تدريجي للأفاتارات
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const idx = Math.floor((scrollY % 450) / 150);
+                if (scrollY > 20 && avatars[idx]) {
+                    setActiveRole(avatars[idx].dataset.role);
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => setActiveRole(null), 900);
+                }
+            }, { passive: true });
+        })();
+    </script>
+</body>
+</html>
